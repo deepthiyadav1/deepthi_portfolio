@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #07060b;
+    color: #f4f1fa;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-portfolio-canvas {
+  background-color: #07060b;
+  background-image:
+    radial-gradient(60% 45% at 85% 8%, rgba(124, 58, 237, 0.14) 0%, rgba(124, 58, 237, 0) 70%),
+    radial-gradient(50% 40% at 12% 32%, rgba(167, 139, 250, 0.08) 0%, rgba(167, 139, 250, 0) 75%),
+    radial-gradient(55% 40% at 75% 78%, rgba(91, 33, 182, 0.11) 0%, rgba(91, 33, 182, 0) 75%);
+}
+
+.surface-card {
+  background: linear-gradient(180deg, rgba(22, 18, 33, 0.88) 0%, rgba(13, 11, 20, 0.94) 100%);
+  border: 1px solid rgba(196, 181, 253, 0.12);
+}
+
+.surface-card-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.surface-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(196, 181, 253, 0.28);
+}
+
+.lavender-accent-gradient {
+  background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 100%);
+}
+
+.lavender-text-gradient {
+  background: linear-gradient(135deg, #f5f3ff 0%, #ddd6fe 45%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
